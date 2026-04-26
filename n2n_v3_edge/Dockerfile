@@ -2,7 +2,7 @@ FROM alpine:latest AS build-env
 
 MAINTAINER <doraismydora@gmail.com>
 
-RUN apk update && apk upgrade 
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories && apk update && apk upgrade
 RUN apk add build-base openssl-dev zstd-dev git cmake linux-headers
 
 WORKDIR /root

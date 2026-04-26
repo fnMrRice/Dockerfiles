@@ -4,9 +4,18 @@ CONF_PATH=/conf
 CONF_FILE=$CONF_PATH/edge.conf
 CONF_EXAMPLE=/etc/n2n/edge.conf.sample
 CONF_EXAMPLE_OUTPUT=$CONF_PATH/edge.conf.sample
+DHCP_CONF=$CONF_PATH/dhcpd.conf
+
+if test -f "$DHCP_CONF"; then
+    cp $DHCP_CONF /etc/dhcp/dhcpd.conf
+else
+    cp /etc/dhcp/dhcpd.conf $DHCP_CONF
+fi
 
 if test -f "$CONF_FILE"; then
-    edge $CONF_FILE -f
+    edge $CONF_FILE
+    rc-service dhcpd start
+    tail -f /dev/null
 else
     echo "config file: $CONF_FILE not exist"
     echo "please add config files to /conf"
